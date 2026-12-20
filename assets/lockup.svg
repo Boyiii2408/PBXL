@@ -1,0 +1,65 @@
+<!-- The full league logo, redrawn by hand from the poster.
+     Replace with the original logo file when available. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 335 1755 790" width="1755" height="790" role="img" aria-label="Palawan Beyblade X League">
+  <style>
+    /* The X strikes in once, then the splinters fly out. */
+    .x { transform-origin: 1600px 815px; animation: strike 0.45s 0.25s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+    .shards { transform-origin: 965px 760px; animation: burst 0.35s 0.5s ease-out both; }
+    @keyframes strike { from { transform: scale(2.2); opacity: 0; } }
+    @keyframes burst { from { transform: scale(0.85); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .x, .shards { animation: none; } }
+  </style>
+
+  <defs>
+    <path id="a" d="M420 500L523 404L627 500V638H567V608H508L478 550H567V522L523 487L478 522V638H420Z"/>
+    <path id="b" fill-rule="evenodd" d="M191 670H318L346 698V798L320 822L346 846V982L318 1010H191Z M230 727H283V783L255 800V752Z M255 838L283 860V953H255Z"/>
+    <path id="e" d="M363 670H488V728H402L428 754V806H476V842L450 868H428V950H488V1010H363Z"/>
+  </defs>
+
+  <!-- Black slab -->
+  <path d="M180 412H430L460 438L523 376L604 456L622 412H722L800 556H842V498L965 376L1050 460L1070 412H1163L1187 446L1211 412H1310L1326 455L1408 376L1437 404L1508 345L1612 448L1652 412H1752V650H1760V1012L1674 1116H262L171 1030V650H180Z"/>
+
+  <!-- PALAWAN -->
+  <g fill="#C4C5C9">
+    <path d="M198 432H405V565H290L258 507H347V492H258V638H198Z"/>
+    <use href="#a"/>
+    <path d="M640 432H700V578H848V638H640Z"/>
+    <use href="#a" x="443"/>
+    <path d="M1084 432H1142V524L1187 482L1232 524V432H1290V655L1187 565L1084 650Z"/>
+    <use href="#a" x="885"/>
+    <path d="M1527 392L1673 538V432H1733V638H1690L1587 538V638H1527Z"/>
+  </g>
+
+  <!-- BEYBLADE -->
+  <g fill="#FFFFFF">
+    <use href="#b"/>
+    <use href="#e"/>
+    <path d="M502 670H570L587 805L606 670H672L618 865V1010H556V865Z"/>
+    <use href="#b" x="502"/>
+    <path d="M865 670H926V948H978V1010H865Z"/>
+    <path fill-rule="evenodd" d="M1038 670H1104L1152 1010H1090L1083 940H1055L1048 1010H985Z M1069 800L1059 890H1079Z"/>
+    <path fill-rule="evenodd" d="M1163 670H1282L1310 698V982L1282 1010H1163Z M1198 727H1251V953H1225V752Z"/>
+    <use href="#e" x="963"/>
+  </g>
+
+  <!-- LEAGUE and its line -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="11">
+    <path d="M296 1047V1079H336M462 1052H421V1080H462M421 1066H458M545 1085L564 1052H574L593 1085M554 1074H584M722 1052H678V1080H717V1066H700M808 1047V1080H853V1047M987 1052H946V1080H987M946 1066H983"/>
+  </g>
+  <path d="M1055 1074H1655L1630 1083H1032Z" fill="#FFFFFF"/>
+
+  <!-- Splinters -->
+  <g class="shards" fill="#DE1738">
+    <path d="M100 515L222 635L237 693L195 650Z"/>
+    <path d="M103 697L190 720L235 743L170 742Z"/>
+    <path d="M1832 760L1770 828L1727 836L1765 795Z"/>
+    <path d="M1830 793L1790 862L1715 893L1755 845Z"/>
+  </g>
+
+  <!-- X -->
+  <g class="x">
+    <path d="M1408 627L1545 662L1605 765L1812 590L1650 850L1757 1000L1640 965L1585 880L1435 1042L1550 838Z" fill="#DE1738" stroke="#000000" stroke-width="16" paint-order="stroke"/>
+    <path d="M1508 666L1538 674L1588 758ZM1688 682L1790 612L1738 694L1752 652ZM1652 956L1738 984L1704 936L1712 964ZM1452 1018L1500 932L1488 972L1540 922Z" fill="#FFFFFF"/>
+    <path d="M1725 727L1715 772L1655 830L1664 792ZM1597 905L1590 942L1530 1016L1502 1020Z" fill="#8E1020"/>
+  </g>
+</svg>

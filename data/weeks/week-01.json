@@ -1,0 +1,65 @@
+{
+  "note": "SAMPLE DATA. Delete this file before Season 1 starts.",
+  "week": 1,
+  "date": "2027-01-03",
+  "venue": "Sample venue",
+  "topCutSize": 8,
+  "challongeUrl": null,
+  "albumUrl": null,
+  "photos": [],
+  "results": [
+    { "alias": "Kai", "result": "1st", "swissKing": false },
+    { "alias": "Rin", "result": "2nd", "swissKing": false },
+    { "alias": "Jun", "result": "3rd", "swissKing": false },
+    { "alias": "Nova", "result": "topCut", "swissKing": true },
+    { "alias": "Leo", "result": "topCut", "swissKing": false },
+    { "alias": "Talon", "result": "topCut", "swissKing": false },
+    { "alias": "Echo", "result": "topCut", "swissKing": false },
+    { "alias": "Max", "result": "topCut", "swissKing": false },
+    { "alias": "Dash", "result": "participated", "swissKing": false },
+    { "alias": "Mika", "result": "participated", "swissKing": false },
+    { "alias": "Zeph", "result": "participated", "swissKing": false },
+    { "alias": "Blaze", "result": "participated", "swissKing": false },
+    { "alias": "Cruz", "result": "participated", "swissKing": false },
+    { "alias": "Finn", "result": "participated", "swissKing": false },
+    { "alias": "Sora", "result": "participated", "swissKing": false }
+  ],
+  "decks": [
+    {
+      "owner": "Kai",
+      "placements": ["1st"],
+      "beys": [
+        { "blade": "Phoenix Wing", "ratchet": "3-60", "bit": "Rush" },
+        { "blade": "Wizard Rod", "ratchet": "9-60", "bit": "Ball" },
+        { "blade": "Dran Buster", "ratchet": "1-60", "bit": "Low Flat" }
+      ]
+    },
+    {
+      "owner": "Rin",
+      "placements": ["2nd"],
+      "beys": [
+        { "blade": "Wizard Rod", "ratchet": "9-60", "bit": "Ball" },
+        { "blade": "Silver Wolf", "ratchet": "3-80", "bit": "Orb" },
+        { "blade": "Cobalt Dragoon", "ratchet": "5-60", "bit": "Elevate" }
+      ]
+    },
+    {
+      "owner": "Jun",
+      "placements": ["3rd"],
+      "beys": [
+        { "blade": "Shark Edge", "ratchet": "3-60", "bit": "Low Flat" },
+        { "blade": "Hells Hammer", "ratchet": "4-80", "bit": "Hexa" },
+        { "blade": "Unicorn Sting", "ratchet": "5-60", "bit": "Taper" }
+      ]
+    },
+    {
+      "owner": "Nova",
+      "placements": ["swissKing"],
+      "beys": [
+        { "blade": "Aero Pegasus", "ratchet": "1-60", "bit": "Rush" },
+        { "blade": "Wizard Rod", "ratchet": "5-60", "bit": "Orb" },
+        { "blade": "Knight Shield", "ratchet": "7-60", "bit": "Hexa" }
+      ]
+    }
+  ]
+}

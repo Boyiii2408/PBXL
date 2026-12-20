@@ -1,0 +1,55 @@
+<!-- Tail feathers of the Palawan peacock-pheasant, fanned into a full circle.
+     One feather is drawn once, then copied around the middle with <use>. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="vane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24366E"/>
+      <stop offset="1" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2BE0CC"/>
+      <stop offset="0.5" stop-color="#1E5BD8"/>
+      <stop offset="1" stop-color="#7B4FD6"/>
+    </linearGradient>
+
+    <!-- One feather, pointing up -->
+    <g id="feather">
+      <path d="M400 270C362 210 336 120 350 62Q362 12 400 8Q438 12 450 62C464 120 438 210 400 270Z"
+            fill="url(#vane)" stroke="#0B1020" stroke-width="3"/>
+      <path d="M400 262V120M400 232L372 178M400 232L428 178M400 204L362 138M400 204L438 138"
+            fill="none" stroke="#4A64A8" stroke-width="2" opacity="0.6"/>
+      <!-- The eyespot -->
+      <ellipse cx="400" cy="74" rx="38" ry="44" fill="#0B1020"/>
+      <ellipse cx="400" cy="74" rx="33" ry="39" fill="url(#eye)"/>
+      <ellipse cx="400" cy="80" rx="18" ry="22" fill="#0B1020"/>
+      <path d="M386 60Q400 46 415 60" fill="none" stroke="#D6FFF8" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Six feathers, 60 degrees apart -->
+    <g id="six">
+      <use href="#feather"/>
+      <use href="#feather" transform="rotate(60 400 400)"/>
+      <use href="#feather" transform="rotate(120 400 400)"/>
+      <use href="#feather" transform="rotate(180 400 400)"/>
+      <use href="#feather" transform="rotate(240 400 400)"/>
+      <use href="#feather" transform="rotate(300 400 400)"/>
+    </g>
+
+    <!-- A full ring: 18 feathers, 20 degrees apart -->
+    <g id="ring">
+      <use href="#six"/>
+      <use href="#six" transform="rotate(20 400 400)"/>
+      <use href="#six" transform="rotate(40 400 400)"/>
+    </g>
+  </defs>
+
+  <!-- Three rings, largest first so the smaller ones overlap it -->
+  <use href="#ring"/>
+  <use href="#ring" transform="translate(400 400) rotate(10) scale(0.74) translate(-400 -400)"/>
+  <use href="#ring" transform="translate(400 400) scale(0.54) translate(-400 -400)"/>
+
+  <!-- One large eyespot in the middle -->
+  <circle cx="400" cy="400" r="122" fill="#0B1020"/>
+  <circle cx="400" cy="400" r="104" fill="url(#eye)"/>
+  <circle cx="400" cy="400" r="62" fill="#0B1020"/>
+</svg>

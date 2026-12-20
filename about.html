@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit phone screens instead of zooming out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rules and Format | PBXL</title>
+  <meta name="description" content="Rules and Format - Palawan Beyblade X League (PBXL).">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+
+  <!-- Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- "defer" runs each script, in this order, after the HTML below has loaded -->
+  <script src="js/data.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/pieces.js" defer></script>
+  <script src="js/about.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Filled in by js/layout.js -->
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <div class="page-banner">
+      <div class="container">
+        <div class="banner-slab">
+          <h1>Rules and Format</h1>
+          <p>How the league works</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Edit the rules here. A <span data-setting="..."> is filled in from
+           data/settings.json by js/about.js, so keep those as they are. -->
+      <div class="rules-grid">
+        <section class="card">
+          <h2>Weekly events</h2>
+          <p>Every event starts with Swiss rounds. Each round you play someone with a similar record, and nobody is knocked out.</p>
+          <p>The best Swiss records go through to the top cut, a single-elimination bracket. Its size depends on how many bladers come: top 8, top 16 or more.</p>
+          <p>There is always a 3rd place match.</p>
+          <p>The Swiss King is the blader with the best record after the Swiss rounds. They get <span data-setting="swissKingBonus">5</span> bonus points on top of their result.</p>
+          <p>Brackets run on Challonge and appear on each week's results page.</p>
+        </section>
+
+        <section class="card">
+          <h2>Deck rules</h2>
+          <p>Bring a casual 3G deck: three beys.</p>
+          <p>No repeating parts. Each blade, ratchet and bit can only appear once in your deck.</p>
+          <p>Takara Tomy and Hasbro beys only.</p>
+          <p>Metal Needle is banned.</p>
+        </section>
+
+        <section class="card">
+          <h2>The season</h2>
+          <p>Your points from every event add up to your season total. There is no minimum number of events.</p>
+          <p>The end of the season is announced in advance. <span data-setting="seasonEnd">The end of Season 1 has not been announced yet.</span></p>
+        </section>
+
+        <section class="card">
+          <h2>Playoffs</h2>
+          <p>The top <span data-setting="spots">16</span> in the rankings qualify, seeded in their final ranking order.</p>
+          <p>The Round of 16 pairs 1 v 16, 2 v 15, and so on down to 8 v 9.</p>
+          <p>Seeds 1 to <span data-setting="twiceToBeatSeeds">8</span> have twice-to-beat. Their opponent must beat them twice. If the higher seed wins Match 1, they advance. If they lose it, Match 2 decides. Both matches use the same deck.</p>
+          <p>From the quarterfinals on, every match is single elimination, with no advantage.</p>
+        </section>
+      </div>
+
+      <!-- The points and tiebreakers. Filled in by js/about.js -->
+      <div id="points-rules"></div>
+    </div>
+  </main>
+
+  <!-- Filled in by js/layout.js -->
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

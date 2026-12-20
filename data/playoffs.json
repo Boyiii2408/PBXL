@@ -1,0 +1,30 @@
+{
+  "note": "SAMPLE DATA. Before Season 1, reset this file as the README explains.",
+  "active": true,
+  "seeds": [],
+  "rounds": {
+    "roundOf16": [
+      { "match1": { "winner": "Kai", "score": "4-1" } },
+      { "match1": { "winner": "Max", "score": "4-3" }, "match2": { "winner": "Echo", "score": "4-2" } },
+      { "match1": { "winner": "Bolt", "score": "4-2" }, "match2": { "winner": "Bolt", "score": "4-3" } },
+      { "match1": { "winner": "Nova", "score": "4-0" } },
+      { "match1": { "winner": "Dash", "score": "4-3" } },
+      { "match1": { "winner": "Jun", "score": "4-1" } },
+      { "match1": { "winner": "Mika", "score": "4-2" }, "match2": { "winner": "Talon", "score": "4-1" } },
+      { "match1": { "winner": "Rin", "score": "4-2" } }
+    ],
+    "quarterfinals": [
+      { "winner": "Kai", "score": "4-3" },
+      { "winner": "Nova", "score": "4-2" },
+      { "winner": "Jun", "score": "4-3" },
+      { "winner": "Rin", "score": "4-1" }
+    ],
+    "semifinals": [
+      { "winner": "Kai", "score": "4-2" },
+      { "winner": "Rin", "score": "4-0" }
+    ],
+    "final": [
+      { "winner": "Kai", "score": "4-3" }
+    ]
+  }
+}

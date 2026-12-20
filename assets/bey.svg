@@ -1,0 +1,34 @@
+<!-- An original Beyblade-style top seen from above (not a real product) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2F4F8"/>
+      <stop offset="1" stop-color="#8391B4"/>
+    </linearGradient>
+    <linearGradient id="iridescent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00B3A4"/>
+      <stop offset="0.5" stop-color="#1E5BD8"/>
+      <stop offset="1" stop-color="#7B4FD6"/>
+    </linearGradient>
+
+    <!-- One of three blades: metal edge, shaded side, teal inlay -->
+    <g id="blade">
+      <path d="M176 66L214 14L292 34L356 98L372 168L334 196L300 152L246 112Z" fill="url(#metal)"/>
+      <path d="M292 34L356 98L372 168L334 196L318 140L270 84Z" fill="#5A688F"/>
+      <path d="M220 34L278 48L262 72L214 62Z" fill="#00B3A4"/>
+      <path d="M214 14L292 34L356 98" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+    </g>
+  </defs>
+
+  <circle cx="200" cy="200" r="158" fill="#0B1020"/>
+  <circle cx="200" cy="200" r="146" fill="#1D2642" stroke="#3B4A78" stroke-width="4"/>
+  <use href="#blade"/>
+  <use href="#blade" transform="rotate(120 200 200)"/>
+  <use href="#blade" transform="rotate(240 200 200)"/>
+
+  <!-- Centre chip -->
+  <circle cx="200" cy="200" r="94" fill="#0B1020"/>
+  <circle cx="200" cy="200" r="84" fill="url(#iridescent)"/>
+  <path d="M200 138L254 169V231L200 262L146 231V169Z" fill="#0B1020"/>
+  <path d="M178 172L222 228M222 172L178 228" fill="none" stroke="#F2F4F8" stroke-width="13"/>
+</svg>

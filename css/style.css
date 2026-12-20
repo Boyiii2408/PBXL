@@ -1,0 +1,1374 @@
+/* ==========================================================================
+   PBXL stylesheet (based on the official league poster)
+   1. Design variables  <- change colors, fonts and spacing here
+   2. Base styles
+   3. Page layout
+   4. Header and navigation
+   5. Page banner (the title area on each page)
+   6. Reusable pieces (cards, buttons)
+   7. Footer
+   8. Home page hero
+   9. Home page results
+   10. Rankings page
+   11. Week page
+   12. Bladers list and profiles
+   13. Podium Meta page
+   14. Rules and playoffs
+   15. Check page
+   16. Larger screens
+   ========================================================================== */
+
+
+/* 1. DESIGN VARIABLES
+   A variable is defined once here and used anywhere with var(--name).
+   ========================================================================== */
+:root {
+  /* Main colors, taken from the poster */
+  --color-black: #000000;       /* slabs: header, cards, title blocks */
+  --color-silver-bg: #D3D4D7;   /* the page background */
+  --color-white: #FFFFFF;       /* text on black, and the footer */
+  --color-red: #DE1738;         /* the X: main buttons and the current page */
+
+  /* Supporting shades */
+  --color-slab-2: #232326;      /* hover states and table stripes on black */
+  --color-border: #47474C;      /* thin lines on black */
+  --color-text-muted: #B9BABF;  /* less important text on black */
+
+  /* Colors with a fixed meaning. Don't use these as decoration. */
+  --color-gold: #F5C542;        /* 1st */
+  --color-silver: #C9CBD1;      /* 2nd */
+  --color-bronze: #D98F5C;      /* 3rd */
+  --color-swiss-king: #A77BFF;  /* Swiss King: the purple bey */
+  --color-ttb: #35B8BD;         /* twice-to-beat zone: the teal bey */
+  --color-ttb-zone: #0C2829;    /* very dark teal, for rows in that zone */
+  --color-playoff-line: var(--color-red);
+
+  /* The lines in the Podium Meta chart, in order. These three were checked
+     for color blindness on the black panels, so test any new ones. */
+  --color-chart-1: #338CED;     /* blue */
+  --color-chart-2: #E76624;     /* orange */
+  --color-chart-3: #00A888;     /* aqua */
+
+  /* The printed dot texture from the poster */
+  --halftone: radial-gradient(rgba(0, 0, 0, 0.16) 1.1px, transparent 1.6px) 0 0 / 7px 7px;
+
+  /* The logo's slab shape: both bottom corners are cut off */
+  --corner-cut: 18px;
+  --slab-shape: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--corner-cut)),
+    calc(100% - var(--corner-cut)) 100%,
+    var(--corner-cut) 100%,
+    0 calc(100% - var(--corner-cut))
+  );
+
+  /* One font for everything. Headings use its narrowest, heaviest style. */
+  --font: "Archivo", "Arial Narrow", Arial, sans-serif;
+
+  /* Spacing (1rem is normally 16px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+
+  /* Sizes */
+  --page-width: 68rem;          /* the widest the content can get */
+  --header-height: 4rem;
+}
+
+
+/* 2. BASE STYLES
+   ========================================================================== */
+
+/* Make width include padding and border, which is easier to reason about. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--halftone), var(--color-silver-bg);
+  color: var(--color-black);
+  font-family: var(--font);
+  line-height: 1.6;
+
+  /* Stack header, main and footer, so the footer can sit at the bottom. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-2);
+  font-weight: 900;
+  font-stretch: 62%;            /* the narrow poster lettering */
+  line-height: 1;
+  word-spacing: 0.14em;         /* narrow letters need clearer word gaps */
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Links keep the color of the text around them, so they are readable on
+   both black and silver. The red underline marks them as links. */
+a {
+  color: inherit;
+  text-decoration-color: var(--color-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* A clear outline for people who navigate with a keyboard.
+   White plus black, so it shows on every background. */
+:focus-visible {
+  outline: 3px solid var(--color-white);
+  box-shadow: 0 0 0 6px var(--color-black);
+}
+
+
+/* 3. PAGE LAYOUT
+   ========================================================================== */
+
+/* Centers content and keeps a gap at the screen edges. */
+.container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+main {
+  flex: 1;   /* fill the spare height, which pushes the footer down */
+  padding-bottom: var(--space-5);
+}
+
+/* Hidden on screen, but still read aloud by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hidden until it gets keyboard focus. Lets people jump past the menu. */
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -5rem;
+  z-index: 20;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+
+/* 4. HEADER AND NAVIGATION (the HTML for this is in js/layout.js)
+   ========================================================================== */
+.site-header {
+  position: sticky;   /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;
+  min-height: var(--header-height);  /* saves space so the page doesn't jump */
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;    /* lets the open phone menu drop to its own line */
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+}
+
+.menu-button {
+  min-height: 2.75rem;   /* big enough to tap comfortably */
+  padding: 0 var(--space-3);
+  border: 2px solid var(--color-white);
+  background: transparent;
+  color: var(--color-white);
+  font: 700 1rem var(--font);
+  cursor: pointer;
+}
+
+/* On phones the menu is hidden until layout.js adds the "is-open" class. */
+.site-nav {
+  display: none;
+  width: 100%;
+  padding-bottom: var(--space-3);
+}
+
+.site-nav.is-open {
+  display: block;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.7rem var(--space-3);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--color-slab-2);
+}
+
+/* layout.js adds aria-current="page" to the link of the page you are on. */
+.site-nav a[aria-current="page"] {
+  background: var(--color-red);
+}
+
+/* Draw the outline inside, so neighbouring links don't cover it. */
+.site-nav a:focus-visible {
+  outline-offset: -5px;
+  box-shadow: none;
+}
+
+
+/* 5. PAGE BANNER
+   The title sits on a black slab that hangs from the header, in front of
+   the beys from the poster.
+   ========================================================================== */
+.page-banner {
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  background:
+    var(--halftone),
+    url("../assets/beys.jpg") 40% center / cover,
+    var(--color-black);
+}
+
+.banner-slab {
+  position: relative;
+  z-index: 0;              /* keeps the layers below inside this block */
+  width: fit-content;      /* only as wide as the title needs */
+  max-width: 88%;
+  padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4);
+  color: var(--color-white);
+}
+
+/* The black shape, behind the text. */
+.banner-slab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-black);
+  clip-path: var(--slab-shape);
+}
+
+/* The red splinters, flying off the right edge. */
+.banner-slab::after {
+  content: "";
+  position: absolute;
+  right: -2.4rem;
+  bottom: 0.9rem;
+  width: 3.8rem;
+  height: 3.8rem;
+  background: url("../assets/shards.svg") center / contain no-repeat;
+}
+
+.banner-slab h1 {
+  margin: 0;
+  font-size: clamp(3rem, 12vw, 5rem);   /* smallest, flexible, largest */
+  line-height: 0.9;
+}
+
+.banner-slab p {
+  margin: var(--space-2) 0 0;
+}
+
+
+/* 6. REUSABLE PIECES
+   ========================================================================== */
+
+/* A black panel in the shape of the logo's slab. */
+.card {
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background: var(--color-black);
+  color: var(--color-white);
+  clip-path: var(--slab-shape);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem var(--space-4);
+  background: var(--color-red);
+  color: var(--color-white);
+  font-weight: 800;
+  text-decoration: none;
+
+  /* Slanted ends, like the strokes of the X */
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+/* The quieter button, for the second choice in a pair. */
+.button-quiet {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* For buttons that sit on the silver background. */
+.button-dark {
+  background: var(--color-black);
+}
+
+.button:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+/* On black panels a black hover would disappear, so turn white instead. */
+.card .button:hover,
+.button-dark:hover {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* clip-path would cut off an outside outline, so draw it inside. */
+.button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -7px;
+  box-shadow: none;
+}
+
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* A warning, for example when a week file is broken. */
+.notice {
+  padding: var(--space-3);
+  border-left: 8px solid var(--color-red);
+  background: var(--color-white);
+  font-weight: 600;
+}
+
+/* Big narrow numbers and names, like the poster lettering. */
+.rank,
+.winner-name,
+.top-name,
+.top-points,
+.col-points,
+.deck strong {
+  font-weight: 800;
+  font-stretch: 75%;
+}
+
+.rank {
+  display: inline-block;
+  min-width: 1.3em;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* The arrow showing a change in rank. Going up is brighter than going down. */
+.movement {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.movement.is-up {
+  color: var(--color-white);
+}
+
+/* A deck: three beys, with the ratchet and bit under each blade. */
+.deck {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deck li {
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.deck strong {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.deck span {
+  color: var(--color-text-muted);
+}
+
+
+/* 7. FOOTER (the HTML for this is in js/layout.js)
+   A plain white strip, like the bottom of the poster.
+   ========================================================================== */
+.site-footer {
+  background: var(--color-white);
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);   /* between rows, between columns */
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* 8. HOME PAGE HERO
+   Built like the poster: grey and red art on top, the logo across the
+   middle, the beys at the bottom.
+   ========================================================================== */
+.hero {
+  margin-bottom: var(--space-5);
+  background:
+    var(--halftone),
+    url("../assets/backdrop.svg") center top / cover,
+    var(--color-silver-bg);
+  text-align: center;
+}
+
+/* The h1 holds the logo image. Its alt text is the page's real heading. */
+.hero h1 {
+  position: relative;    /* keeps the logo in front of the beys */
+  z-index: 1;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2) 0;
+}
+
+.hero h1 img {
+  display: block;
+  width: 100%;
+}
+
+/* Pulled up so the logo overlaps the top of the photo. */
+.hero-beys {
+  margin-top: -4.5rem;
+  padding: 6rem 0 var(--space-5);
+  color: var(--color-white);
+
+  /* The middle layer darkens the photo behind the text, so the white words
+     stay readable while the edges keep their color. */
+  background:
+    var(--halftone),
+    radial-gradient(ellipse at 50% 70%, rgba(0, 0, 0, 0.75) 25%, rgba(0, 0, 0, 0.1) 75%),
+    url("../assets/beys.jpg") 45% center / cover,
+    var(--color-black);
+
+  /* Fade the top edge into the grey art, like the poster does. */
+  -webkit-mask-image: linear-gradient(transparent, #000 5rem);
+  mask-image: linear-gradient(transparent, #000 5rem);
+}
+
+.hero-beys p {
+  max-width: 32rem;
+  margin: 0 auto var(--space-4);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+
+/* 9. HOME PAGE RESULTS
+   ========================================================================== */
+
+/* The height is reserved, so the page does not jump when the text arrives. */
+.season-status {
+  min-height: 4rem;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.season-status strong {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 1.1;
+  text-transform: uppercase;
+  word-spacing: 0.14em;
+}
+
+.latest-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* A colored title bar that reaches the edges of the panel. */
+.winner h2,
+.winner h3,
+.top-five h2 {
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 1.6rem;
+}
+
+/* Each kind of winner sets --bar-color, and the title bar uses it. */
+.winner.is-first { --bar-color: var(--color-gold); }
+.winner.is-second { --bar-color: var(--color-silver); }
+.winner.is-third { --bar-color: var(--color-bronze); }
+.winner.is-swiss-king { --bar-color: var(--color-swiss-king); }
+
+.winner h2,
+.winner h3 {
+  background: var(--bar-color);
+}
+
+/* A podium place and Swiss King in one: both colors, split by a slant. */
+.winner.is-both h2,
+.winner.is-both h3 {
+  background: linear-gradient(110deg, var(--bar-color) 60%, var(--color-swiss-king) 60.2%);
+}
+
+.winner-name {
+  margin: 0;
+  font-size: 3.5rem;
+  line-height: 1;
+  overflow-wrap: anywhere;   /* lets a very long alias break onto a new line */
+}
+
+.winner-name a,
+.top-name a {
+  text-decoration-line: none;
+}
+
+.winner-name a:hover,
+.top-name a:hover {
+  text-decoration-line: underline;
+}
+
+.top-five ol {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.top-five li {
+  display: grid;
+  grid-template-columns: 1.8rem 2.2rem 1fr auto;   /* rank, arrow, name, points */
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.top-name,
+.top-points {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+
+/* 10. RANKINGS PAGE
+   On phones the middle columns scroll sideways. Rank, blader and points
+   stay in place, so the important part is always visible.
+   ========================================================================== */
+/* Only shown on screens too narrow for the whole table. */
+.scroll-hint {
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--corner-cut);
+  background: var(--color-black);
+  color: var(--color-white);
+  clip-path: var(--slab-shape);
+}
+
+/* clip-path would cut off an outside outline, so draw it inside. */
+.table-scroll:focus-visible {
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+.standings {
+  --row-color: var(--color-black);   /* each kind of row changes this */
+  width: 100%;
+  border-collapse: separate;         /* needed for the columns that stay put */
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;   /* every digit is equally wide */
+  text-align: center;
+}
+
+.standings th,
+.standings td {
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--row-color);
+  white-space: nowrap;
+}
+
+.standings thead th {
+  padding-top: var(--space-3);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* The columns that stay in place while the others scroll. */
+.standings .col-rank,
+.standings .col-blader,
+.standings .col-points {
+  position: sticky;
+  z-index: 1;
+}
+
+.standings .col-rank {
+  left: 0;
+  width: 5.2rem;
+  min-width: 5.2rem;
+  padding-left: var(--space-3);
+  padding-right: 0;
+  text-align: left;
+}
+
+.standings .col-blader {
+  left: 5.2rem;       /* starts where the rank column ends */
+  text-align: left;
+}
+
+.standings .col-points {
+  right: 0;
+  padding-right: var(--space-3);
+}
+
+.standings td.col-points {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.standings thead .is-gold { color: var(--color-gold); }
+.standings thead .is-silver { color: var(--color-silver); }
+.standings thead .is-bronze { color: var(--color-bronze); }
+.standings thead .is-swiss-king { color: var(--color-swiss-king); }
+
+/* Twice-to-beat zone: teal tint, with a teal bar on the left edge. */
+.standings .is-ttb {
+  --row-color: var(--color-ttb-zone);
+}
+
+.standings .is-ttb .col-rank {
+  box-shadow: inset 5px 0 var(--color-ttb);
+}
+
+/* The season leader: black on white, like the logo turned inside out. */
+.standings .is-leader {
+  --row-color: var(--color-white);
+  --color-text-muted: #5C5D63;   /* a darker grey, readable on white */
+  color: var(--color-black);
+}
+
+.standings .is-leader .movement.is-up {
+  color: inherit;
+}
+
+.label-row td {
+  padding: 0.35rem 0;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Keeps the label in view while the table scrolls sideways. */
+.label-row span {
+  position: sticky;
+  left: 0;
+  padding: 0 var(--space-3);
+}
+
+.label-row.is-ttb td {
+  background: var(--color-ttb);
+  color: var(--color-black);
+}
+
+.label-row.is-playoff-line td {
+  background: var(--color-playoff-line);
+  color: var(--color-white);
+}
+
+.explain-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* When there is no table yet, keep a gap under the message panel. */
+.card + .explain-grid {
+  margin-top: var(--space-4);
+}
+
+.points-list {
+  margin: 0;
+}
+
+/* One line: the result on the left, its points on the right. */
+.points-list div {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.points-list dd {
+  margin: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.tiebreakers {
+  padding-left: 1.4rem;
+}
+
+.tiebreakers li {
+  padding: var(--space-1) 0;
+}
+
+
+/* 11. WEEK PAGE
+   ========================================================================== */
+.week-selector {
+  display: flex;
+  flex-wrap: wrap;      /* a long season continues on a second line */
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-weight: 800;
+}
+
+.week-selector a {
+  display: grid;
+  place-items: center;
+  min-width: 3.2rem;
+  height: 2.75rem;      /* big enough to tap comfortably */
+  background: var(--color-black);
+  color: var(--color-white);
+  text-decoration: none;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.week-selector a:hover {
+  background: var(--color-slab-2);
+}
+
+.week-selector a[aria-current="page"] {
+  background: var(--color-red);
+}
+
+/* clip-path would cut off an outside outline, so draw it inside. */
+.week-selector a:focus-visible {
+  outline-offset: -6px;
+  box-shadow: none;
+}
+
+/* Fits as many cards side by side as there is room for. */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.points-earned {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points-earned li {
+  display: grid;
+  /* Name, result, points. The name keeps at least 5.5rem, so on phones a
+     long result wraps instead of the name. */
+  grid-template-columns: minmax(5.5rem, 1fr) minmax(0, auto) 2.2rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--color-border);
+  break-inside: avoid;       /* never split one blader across two columns */
+}
+
+.points-earned .top-name {
+  overflow-wrap: anywhere;
+}
+
+.points-earned .muted,
+.points-earned .top-points {
+  text-align: right;
+}
+
+.week-section {
+  margin-top: var(--space-5);
+}
+
+.bracket {
+  display: block;
+  width: 100%;
+  height: 38rem;
+  margin-bottom: var(--space-3);
+  border: 0;
+  background: #272727;       /* matches Challonge while it loads */
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+/* Every photo is cropped to the same shape. Tapping one opens all of it. */
+.photo-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+
+/* 12. BLADERS LIST AND PROFILES
+   ========================================================================== */
+.avatar {
+  display: block;
+  flex: none;              /* never squeezed by a long name */
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;       /* crops photos that are not square */
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 82% 100%, 18% 100%, 0 82%);
+}
+
+.badge {
+  display: inline-block;
+  margin: 0 var(--space-1) var(--space-1) 0;
+  padding: 0.1rem 0.6rem;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.badge.is-gold { background: var(--color-gold); }
+.badge.is-swiss-king { background: var(--color-swiss-king); }
+.badge.is-ttb { background: var(--color-ttb); }
+.badge.is-playoff-line { background: var(--color-playoff-line); color: var(--color-white); }
+
+.blader-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.blader-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  text-decoration: none;
+}
+
+.blader-card h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.blader-card p {
+  margin-bottom: var(--space-2);
+}
+
+.blader-card:hover {
+  background: var(--color-slab-2);
+}
+
+.blader-card:focus-visible {
+  outline-offset: -6px;    /* clip-path would cut off an outside outline */
+  box-shadow: none;
+}
+
+.profile-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.profile-banner h1 {
+  overflow-wrap: anywhere;
+}
+
+.profile-banner p {
+  margin-bottom: var(--space-2);
+}
+
+.profile-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+}
+
+/* The number is shown above its label, but the label comes first when read
+   aloud. */
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.1;
+}
+
+.signature-blade {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.1;
+}
+
+/* Recorded decks keep their width, even when there is only one. */
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+
+.after-card {
+  margin-top: var(--space-4);
+}
+
+
+/* 13. PODIUM META PAGE
+   ========================================================================== */
+
+/* A row of buttons where one is on at a time. */
+.toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.toggle-row button {
+  min-height: 2.75rem;     /* big enough to tap comfortably */
+  padding: 0 var(--space-3);
+  border: 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  font: 700 1rem var(--font);
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+/* Smaller on phones, so the three range buttons fit on one line. */
+@media (max-width: 51.99rem) {
+  .toggle-row {
+    gap: 0.4rem;
+  }
+
+  .toggle-row button {
+    padding: 0 0.7rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .toggle-row button {
+    font-size: 0.8rem;
+  }
+}
+
+.toggle-row button:hover {
+  background: var(--color-slab-2);
+  color: var(--color-white);
+}
+
+.toggle-row button[aria-pressed="true"] {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.toggle-row button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -6px;    /* clip-path would cut off an outside outline */
+  box-shadow: none;
+}
+
+.meta-summary {
+  font-weight: 600;
+}
+
+.part-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.part-lists h3 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+/* Each part: name, bar, number. The bars line up so they can be compared. */
+.meter-list {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.meter-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) 1fr 1.6rem;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem 0;
+}
+
+.meter-name {
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.meter-bar {
+  height: 0.6rem;
+  background: var(--color-slab-2);
+}
+
+.meter-bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-white);
+}
+
+.meter-value {
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.combo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Blade, then ratchet and bit, on the left. The deck count on the right. */
+.combo-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "blade count"
+    "parts count"
+    "owners owners";
+  column-gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.combo-list strong {
+  grid-area: blade;
+  font-size: 1.25rem;
+  font-stretch: 75%;
+}
+
+.combo-parts {
+  grid-area: parts;
+  color: var(--color-text-muted);
+}
+
+.combo-count {
+  grid-area: count;
+  align-self: center;
+  font-weight: 800;
+}
+
+.combo-list .muted {
+  grid-area: owners;
+  font-size: 0.9rem;
+}
+
+/* A plain table of numbers on a black panel. */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.data-table thead th {
+  font-size: 0.9rem;
+}
+
+.data-table tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.data-table .col-total {
+  font-weight: 800;
+}
+
+.data-table .is-gold { color: var(--color-gold); }
+.data-table .is-silver { color: var(--color-silver); }
+.data-table .is-bronze { color: var(--color-bronze); }
+.data-table .is-swiss-king { color: var(--color-swiss-king); }
+
+/* The chart sits in a box of fixed height, including the labels below it. */
+.chart-box {
+  position: relative;
+  height: 20rem;
+  margin-bottom: var(--space-3);
+}
+
+.chart-card details {
+  margin-top: var(--space-2);
+}
+
+.chart-card summary {
+  min-height: 2.75rem;
+  padding-top: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chart-card .table-scroll {
+  margin: var(--space-2) 0 0;
+  padding-bottom: 0;
+  clip-path: none;
+}
+
+
+/* 14. RULES AND PLAYOFFS
+   ========================================================================== */
+.rules-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.champion {
+  margin-bottom: var(--space-4);
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.match ul {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+/* One player: seed, name, and the TTB badge if they have it. */
+.match-player {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.match-player .badge {
+  margin: 0;
+}
+
+/* The player who advances: black on white, like the season leader. */
+.match-player.is-winner {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.match-player.is-empty {
+  color: var(--color-text-muted);
+}
+
+.match p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+
+/* 15. CHECK PAGE
+   ========================================================================== */
+.check-clear {
+  border-top: 8px solid var(--color-ttb);
+}
+
+.check-summary {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.check-group {
+  margin-bottom: var(--space-5);
+}
+
+.check-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One finding: a white strip with a colored edge, the file name first. */
+.check-group li {
+  margin-bottom: var(--space-2);
+  padding: var(--space-3);
+  border-left: 8px solid var(--color-black);
+  background: var(--color-white);
+  overflow-wrap: anywhere;
+}
+
+.check-group.is-problem li {
+  border-left-color: var(--color-red);
+}
+
+.check-group strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+
+/* 16. LARGER SCREENS
+   Everything above is for phones first. These rules only apply when the
+   screen is at least 52rem (about 832px) wide.
+   ========================================================================== */
+@media (min-width: 52rem) {
+  .menu-button {
+    display: none;
+  }
+
+  /* Always show the menu, as a row. */
+  .site-nav,
+  .site-nav.is-open {
+    display: flex;
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  .site-nav a {
+    padding: 0.5rem 1.1rem;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+
+  .page-banner {
+    padding-bottom: var(--space-5);
+  }
+
+  .banner-slab {
+    padding: var(--space-5) 4rem var(--space-4) var(--space-5);
+  }
+
+  /* Champion, Swiss King and top 5 side by side. */
+  .latest-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .latest-grid .is-both {
+    grid-column: span 2;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  .points-earned {
+    columns: 2;
+    column-gap: var(--space-5);
+  }
+
+  .avatar {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .profile-banner .avatar {
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .rules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-grid,
+  .explain-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-beys {
+    margin-top: -8rem;
+    padding: 10rem 0 3.5rem;
+  }
+}

@@ -1,0 +1,20 @@
+[
+  { "alias": "Kai", "photo": null, "bio": "SAMPLE: Attack player who launches hard every round." },
+  { "alias": "Rin", "photo": null, "bio": "SAMPLE: Patient stamina player. Rarely loses a long battle." },
+  { "alias": "Jun", "photo": null, "bio": "SAMPLE: Changes deck every week." },
+  { "alias": "Leo", "photo": null, "bio": "SAMPLE: Defense first, always." },
+  { "alias": "Max", "photo": null, "bio": "SAMPLE: Never misses an event." },
+  { "alias": "Nova", "photo": null, "bio": "SAMPLE: Strong in the Swiss rounds." },
+  { "alias": "Talon", "photo": null, "bio": "SAMPLE: Started playing this season." },
+  { "alias": "Echo", "photo": null, "bio": "SAMPLE: Plays when the weekend is free." },
+  { "alias": "Dash", "photo": null, "bio": "SAMPLE: Goes for Xtreme Finishes." },
+  { "alias": "Mika", "photo": null, "bio": "SAMPLE: Testing balance combos." },
+  { "alias": "Zeph", "photo": null, "bio": "SAMPLE: Quiet player, improving every week." },
+  { "alias": "Bolt", "photo": null, "bio": "SAMPLE: Joined in week 3." },
+  { "alias": "Blaze", "photo": null, "bio": "SAMPLE: Loves a fast launch." },
+  { "alias": "Cruz", "photo": null, "bio": "SAMPLE: Learning the Swiss format." },
+  { "alias": "Finn", "photo": null, "bio": "SAMPLE: Came for week 1." },
+  { "alias": "Jett", "photo": null, "bio": "SAMPLE: Building a first deck." },
+  { "alias": "Sora", "photo": null, "bio": "SAMPLE: Collects every blade." },
+  { "alias": "Vex", "photo": null, "bio": "SAMPLE: Also joined in week 3." }
+]

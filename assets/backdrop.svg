@@ -1,0 +1,29 @@
+<!-- Grey and faded red cut-paper shapes behind the home page logo -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0.6"/>
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="#D3D4D7"/>
+  <g fill="#CF8A92">
+    <path d="M0 120L210 60L330 190L260 330L120 300L60 470L0 440Z"/>
+    <path d="M430 0H900L820 90L880 210L700 330L560 250L640 130L470 90Z"/>
+    <path d="M1010 0H1090L1180 330L1120 420L1060 250Z"/>
+    <path d="M1300 60L1600 0V260L1480 220L1430 330L1330 240Z"/>
+    <path d="M1380 470L1600 400V620L1450 640Z"/>
+  </g>
+  <g fill="#F0F0F1">
+    <path d="M330 190L470 90L640 130L560 250L420 360Z"/>
+    <path d="M1180 120L1300 60L1330 240L1220 300Z"/>
+    <path d="M0 440L60 470L120 300L200 520L0 610Z"/>
+  </g>
+  <g fill="#3A3A3D">
+    <path d="M0 250L150 330L300 250L190 390L0 330Z"/>
+    <path d="M250 0H400L330 130L290 90Z"/>
+    <path d="M1600 120L1500 160L1420 90L1470 250L1600 330V270L1520 210L1600 190Z"/>
+  </g>
+  <path d="M170 60L186 150L270 178L190 198L176 290L154 200L70 170L152 152Z" fill="#DE1738"/>
+  <rect width="1600" height="700" fill="url(#shade)"/>
+</svg>

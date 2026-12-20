@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit phone screens instead of zooming out -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rankings | PBXL</title>
+  <meta name="description" content="Rankings - Palawan Beyblade X League (PBXL).">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+
+  <!-- Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- "defer" runs each script, in this order, after the HTML below has loaded -->
+  <script src="js/data.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/pieces.js" defer></script>
+  <script src="js/rankings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Filled in by js/layout.js -->
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <div class="page-banner">
+      <div class="container">
+        <div class="banner-slab">
+          <h1>Rankings</h1>
+          <p>Season standings and the playoff race</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Filled in by js/rankings.js -->
+      <div id="rankings"><p>Loading the rankings...</p></div>
+    </div>
+  </main>
+
+  <!-- Filled in by js/layout.js -->
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

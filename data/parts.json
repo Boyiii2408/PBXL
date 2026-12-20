@@ -1,0 +1,31 @@
+{
+  "blades": [
+    "Aero Pegasus",
+    "Cobalt Dragoon",
+    "Dran Brave",
+    "Dran Buster",
+    "Dran Sword",
+    "Hells Hammer",
+    "Hells Scythe",
+    "Knight Shield",
+    "Phoenix Wing",
+    "Shark Edge",
+    "Silver Wolf",
+    "Unicorn Sting",
+    "Wizard Arrow",
+    "Wizard Rod"
+  ],
+  "ratchets": ["1-60", "3-60", "3-80", "4-60", "4-80", "5-60", "5-80", "7-60", "9-60"],
+  "bits": [
+    "Ball",
+    "Elevate",
+    "Flat",
+    "Hexa",
+    "Kick",
+    "Low Flat",
+    "Orb",
+    "Point",
+    "Rush",
+    "Taper"
+  ]
+}

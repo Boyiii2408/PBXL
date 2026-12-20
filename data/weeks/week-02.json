@@ -1,0 +1,54 @@
+{
+  "note": "SAMPLE DATA. Delete this file before Season 1 starts.",
+  "week": 2,
+  "date": "2027-01-10",
+  "venue": "Sample venue",
+  "topCutSize": 8,
+  "challongeUrl": null,
+  "albumUrl": null,
+  "photos": [],
+  "results": [
+    { "alias": "Rin", "result": "1st", "swissKing": true },
+    { "alias": "Nova", "result": "2nd", "swissKing": false },
+    { "alias": "Leo", "result": "3rd", "swissKing": false },
+    { "alias": "Kai", "result": "topCut", "swissKing": false },
+    { "alias": "Dash", "result": "topCut", "swissKing": false },
+    { "alias": "Mika", "result": "topCut", "swissKing": false },
+    { "alias": "Jun", "result": "topCut", "swissKing": false },
+    { "alias": "Talon", "result": "topCut", "swissKing": false },
+    { "alias": "Max", "result": "participated", "swissKing": false },
+    { "alias": "Zeph", "result": "participated", "swissKing": false },
+    { "alias": "Blaze", "result": "participated", "swissKing": false },
+    { "alias": "Jett", "result": "participated", "swissKing": false },
+    { "alias": "Sora", "result": "participated", "swissKing": false }
+  ],
+  "decks": [
+    {
+      "owner": "Rin",
+      "placements": ["1st", "swissKing"],
+      "beys": [
+        { "blade": "Wizard Rod", "ratchet": "9-60", "bit": "Ball" },
+        { "blade": "Aero Pegasus", "ratchet": "1-60", "bit": "Rush" },
+        { "blade": "Silver Wolf", "ratchet": "3-80", "bit": "Orb" }
+      ]
+    },
+    {
+      "owner": "Nova",
+      "placements": ["2nd"],
+      "beys": [
+        { "blade": "Aero Pegasus", "ratchet": "1-60", "bit": "Rush" },
+        { "blade": "Wizard Rod", "ratchet": "5-60", "bit": "Orb" },
+        { "blade": "Dran Buster", "ratchet": "3-60", "bit": "Low Flat" }
+      ]
+    },
+    {
+      "owner": "Leo",
+      "placements": ["3rd"],
+      "beys": [
+        { "blade": "Knight Shield", "ratchet": "4-80", "bit": "Hexa" },
+        { "blade": "Silver Wolf", "ratchet": "9-60", "bit": "Ball" },
+        { "blade": "Phoenix Wing", "ratchet": "5-80", "bit": "Point" }
+      ]
+    }
+  ]
+}

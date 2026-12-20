@@ -1,0 +1,5 @@
+<!-- Shown in the browser tab: the red X on the black slab -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <path d="M0 0H64V50L50 64H14L0 50Z"/>
+  <path d="M6 8L25 12L33 23L60 4L41 32L56 56L38 50L30 40L8 60L23 31Z" fill="#DE1738"/>
+</svg>

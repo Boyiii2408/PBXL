@@ -1,0 +1,10 @@
+<!-- Short PBXL logo, redrawn from the poster. Replace with the original file when available. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 40" width="140" height="40" role="img" aria-label="PBXL">
+  <path d="M0 0H140V33L133 40H7L0 33Z"/>
+  <g fill="#FFFFFF" fill-rule="evenodd">
+    <path d="M8 5H29L33 9V22L29 26H17V35H8Z M14 11H24V20H17V14Z"/>
+    <path d="M37 5H58L62 9V17L59 20L62 23V31L58 35H37Z M43 11H53V15L50 17H46V14Z M46 23H50L53 25V29H46Z"/>
+    <path d="M108 5H117V28H133V35H108Z"/>
+  </g>
+  <path d="M60 2L78 6L86 15L112 0L93 20L107 38L92 34L84 25L63 40L77 20Z" fill="#DE1738" stroke="#000000" stroke-width="3" paint-order="stroke"/>
+</svg>

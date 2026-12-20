@@ -1,0 +1,18 @@
+{
+  "leagueName": "Palawan Beyblade X League",
+  "shortName": "PBXL",
+  "season": 1,
+  "seasonEndWeek": null,
+  "weeks": [1, 2, 3],
+  "points": {
+    "first": 10,
+    "second": 7,
+    "third": 5,
+    "topCut": 3,
+    "participated": 1,
+    "swissKingBonus": 5
+  },
+  "playoffs": { "spots": 16, "twiceToBeatSeeds": 8 },
+  "tiebreakers": ["mostFirst", "mostSwissKing", "mostSecond", "mostThird", "mostTopCut"],
+  "albumBaseNote": "Full photo albums are on our Facebook page"
+}

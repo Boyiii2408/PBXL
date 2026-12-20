@@ -1,0 +1,6 @@
+<!-- Shown for bladers who have no photo -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <rect width="96" height="96" fill="#C4C5C9"/>
+  <path fill="#55565C" d="M38 18H58L66 26V42L56 52H40L30 42V26Z"/>
+  <path fill="#55565C" d="M14 96V78L30 62H66L82 78V96Z"/>
+</svg>
